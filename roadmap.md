@@ -30,3 +30,5 @@
 - [ ] Unsubscribe link in settings + shareable unsubscribe page URL for MailerLite
 - [x] Deliver uploaded large-print AI Business Engine PDF through instant download and direct email
 - [x] Launch Vault landing page, instant download, direct PDF email, and MailerLite Free group sync
+- [x] Prepare Free-member Launch Vault promotional email with tier benefits, HTML/plain-text previews, and an unscheduled MailerLite draft; verify active resource opt-ins and exclude unsubscribed accounts
+- [ ] Send Free-member Launch Vault campaign — waiting for Dustin's explicit send approval after reviewing the final email and eligible audience
