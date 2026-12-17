@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "run_id": "01a2856c-d58f-7cfb-9473-710626c48f71",
+  "refreshed_at": "2026-12-17T19:15:58.504820565Z",
+  "nudged_at": "2026-12-17T19:13:48.617Z",
+  "period": "Dec 10 – Dec 17, 2026",
+  "window": {
+    "from": "2026-12-10",
+    "to": "2026-12-17",
+    "visits": 128
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "lesson-link-free-signup",
+      "lane": "drop-off",
+      "title": "Turn lesson links into a free sign-up that opens the lesson",
+      "status": "open",
+      "why": "0 of 24 visits that reached the log-in page got past it.",
+      "problem": "Visitors opening a lesson link reach log-in but never the lesson",
+      "cause": "A signed-out visitor who opens a lesson sees a \"Welcome back\" log-in page, and \"Create an account\" ends on the dashboard, so new visitors never see that lesson.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Members who complete a course lesson each week",
+        "baseline": 0,
+        "window_days": 14
+      },
+      "cta": "Open lessons after sign-up",
+      "change": "Lead lesson visitors to a free account instead of log-in, so they land on the lesson they opened",
+      "message": "Visitors who open a lesson link while signed out land on the \"Welcome back\" log-in page, and none of the 24 visits that reached it this week got past it. Lead them to create a free account instead, and keep the lesson they opened through sign-up (email, Google and Apple) so they land on that lesson afterwards, not the dashboard. Step lesson-link-free-signup in .lovable/north-star/next-steps.json.",
+      "journey_step": "Log-in page",
+      "context": "Week of Dec 10–17, 2026: 128 visits, none looked automated (no hour held more than 7). 15 visits opened a lesson page first and every one was sent to /login; 24 visits reached /login, none reached any signed-in page, and only 2 visits reached /signup, neither from a lesson. Every visit was signed out. The members area redirects to /login with the lesson path kept, but the sign-up page ignores it and sends new accounts to the dashboard (or checkout with a tier). Free accounts can open the starter lessons. Published version is from Nov 7, 2026, with changes waiting to publish."
+    },
+    {
+      "id": "password-reset",
+      "lane": "required",
+      "title": "Let members reset a forgotten password",
+      "status": "open",
+      "problem": "Members who forget their password can't get back to their lessons",
+      "cause": "The log-in page has no forgotten-password link, so a member who signed up with email and lost the password is locked out.",
+      "kind": "feature",
+      "source": "code",
+      "target": {
+        "metric": "Members who complete a course lesson each week",
+        "baseline": 0,
+        "window_days": 30
+      },
+      "cta": "Add a password reset",
+      "change": "Add \"Forgot password?\" to log-in with an emailed link to set a new one, so members can return",
+      "message": "Members who signed up with email have no way to reset a forgotten password: the log-in page has no forgot-password link and the app has no reset page. Add \"Forgot password?\" to the log-in page that emails a reset link, and a page where they set a new password and then go back to where they were heading. Step password-reset in .lovable/north-star/next-steps.json.",
+      "journey_step": "Log-in page",
+      "context": "The app has no password reset anywhere in its code; only Google and Apple sign-in avoid a password. Week of Dec 10–17, 2026: 24 visits reached /login and none reached a signed-in page; no visit was signed in. None of the 128 visits looked automated."
+    },
+    {
+      "id": "weekly-lesson-push-reminder",
+      "lane": "polish",
+      "title": "Send members a weekly lesson reminder on their devices",
+      "status": "open",
+      "problem": "Members get no reminder to come back for their weekly lesson",
+      "cause": "The app sends nothing that brings a member back to the course once they leave; the only regular message is the newsletter.",
+      "kind": "feature",
+      "source": "connector-picks",
+      "connector": "firebase_messaging",
+      "target": {
+        "metric": "Members who complete a course lesson each week",
+        "window_days": 30
+      },
+      "cta": "Send a weekly lesson nudge",
+      "change": "Remind members with no lesson done that week, linking their next lesson, so they pick it up",
+      "message": "Connect Firebase Cloud Messaging and send a weekly push reminder to members who haven’t completed a lesson that week.\nLet members turn on reminders from the course or settings, and have each reminder open the member's next unfinished lesson. Step weekly-lesson-push-reminder in .lovable/north-star/next-steps.json.",
+      "context": "Lesson completions are already saved per member with the time they were completed, so the reminder can pick members with none in the last 7 days and their next lesson. No reminder of any kind exists in the code today. Connector: Firebase Cloud Messaging (firebase_messaging)."
+    },
+    {
+      "id": "rework-beginner-money-post",
+      "lane": "reach",
+      "title": "Strengthen the \"make money with AI, no experience\" blog post",
+      "status": "open",
+      "problem": "Few beginners looking for this reach the course yet",
+      "cause": "The beginner money-with-AI post sits just off the first page of Google results.",
+      "kind": "change",
+      "source": "growth",
+      "cta": "Rework the beginner post",
+      "change": "Rewrite it to answer the search in full and end with the free sign-up, so searchers can join",
+      "message": "Strengthen my \"make money with AI, no experience\" blog post so it can move from around position 11 onto Google's first page, and end it with an invitation to create a free account and start the first lesson. It's the next open action in my marketing plan. Step rework-beginner-money-post in .lovable/north-star/next-steps.json.",
+      "context": "Marketing plan (Nov 2, 2026), next open action: strengthen this post, at about position 11. Week of Dec 10–17, 2026: 7 of 128 visits came from Google, 28 visits read a blog post, and 1 visit opened this post. None of the 128 visits looked automated."
+    }
+  ]
+}
