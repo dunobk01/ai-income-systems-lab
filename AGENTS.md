@@ -9,3 +9,4 @@
 - The member AI Assistant streams through the /api/assistant-chat server route with a user-scoped database client, so course/Lab RLS limits what it can quote; daily usage is counted from an insert-only usage table so deleting chats cannot reset the limit.
 - Contact inbox: visitors submit via server functions; admin reads/replies at /admin/inbox through admin-checked functions; visitors continue threads through a secret per-thread link because inbound email is not routed into the app.
 - Contact conversation routes stay un-nested from the contact form page so emailed thread URLs render their own view instead of the parent form.
+- Admin campaigns are sent through MailerLite to a per-send group built on the server from the saved audience, and replies return through a campaign-level link into the contact inbox; the app-email service carries one-to-one notices only, and inbound email is not routed into the app.

@@ -138,6 +138,7 @@ function InboxPage() {
                       <span className={`text-[10px] uppercase rounded-full px-2 py-0.5 ${STATUS_STYLE[r.status] ?? ""}`}>{r.status}</span>
                     </div>
                     <p className="truncate text-sm">{r.subject}</p>
+                    {r.campaign_id && <p className="text-[10px] uppercase tracking-wide text-primary">Campaign reply</p>}
                     <p className="text-xs text-muted-foreground">{r.email} · {new Date(r.updated_at).toLocaleDateString()}</p>
                   </button>
                 </li>

@@ -316,6 +316,7 @@ export type Database = {
       }
       contact_messages: {
         Row: {
+          campaign_id: string | null
           created_at: string
           email: string
           id: string
@@ -328,6 +329,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          campaign_id?: string | null
           created_at?: string
           email: string
           id?: string
@@ -339,6 +341,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          campaign_id?: string | null
           created_at?: string
           email?: string
           id?: string
@@ -349,7 +352,15 @@ export type Database = {
           thread_token?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "contact_messages_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "email_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       courses: {
         Row: {
@@ -457,6 +468,100 @@ export type Database = {
           id?: string
           page?: string | null
           resource?: string
+        }
+        Relationships: []
+      }
+      email_campaign_recipients: {
+        Row: {
+          campaign_id: string
+          created_at: string
+          email: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign_id: string
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          campaign_id?: string
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "email_campaign_recipients_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "email_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      email_campaigns: {
+        Row: {
+          audience: NonNullable<Json>
+          body: string
+          button_label: string | null
+          button_url: string | null
+          created_at: string
+          created_by: string | null
+          excluded: NonNullable<Json>
+          id: string
+          last_error: string | null
+          mailerlite_campaign_id: string | null
+          mailerlite_group_id: string | null
+          preview_text: string
+          recipient_count: number
+          reply_token: string
+          sent_at: string | null
+          status: string
+          subject: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience?: NonNullable<Json>
+          body?: string
+          button_label?: string | null
+          button_url?: string | null
+          created_at?: string
+          created_by?: string | null
+          excluded?: NonNullable<Json>
+          id?: string
+          last_error?: string | null
+          mailerlite_campaign_id?: string | null
+          mailerlite_group_id?: string | null
+          preview_text?: string
+          recipient_count?: number
+          reply_token?: string
+          sent_at?: string | null
+          status?: string
+          subject: string
+          updated_at?: string
+        }
+        Update: {
+          audience?: NonNullable<Json>
+          body?: string
+          button_label?: string | null
+          button_url?: string | null
+          created_at?: string
+          created_by?: string | null
+          excluded?: NonNullable<Json>
+          id?: string
+          last_error?: string | null
+          mailerlite_campaign_id?: string | null
+          mailerlite_group_id?: string | null
+          preview_text?: string
+          recipient_count?: number
+          reply_token?: string
+          sent_at?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string
         }
         Relationships: []
       }

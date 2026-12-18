@@ -29,41 +29,79 @@ export const contactSubmitSchema = z.object({
   company: z.string().max(200).optional(), // honeypot
 });
 
+/** Shared by the contact form and campaign replies: rate limit, save, notify. */
+async function createThread(input: { name: string; email: string; subject: string; message: string; campaignId?: string }) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const hash = await ipHash();
+  const since = new Date(Date.now() - 3600_000).toISOString();
+  const { count } = await supabaseAdmin
+    .from("contact_messages")
+    .select("id", { count: "exact", head: true })
+    .eq("ip_hash", hash)
+    .gte("created_at", since);
+  if ((count ?? 0) >= HOURLY_LIMIT) throw new Error("Too many messages. Please try again in an hour.");
+
+  const { data: msg, error } = await supabaseAdmin
+    .from("contact_messages")
+    .insert({
+      name: input.name, email: input.email, subject: input.subject, ip_hash: hash,
+      ...(input.campaignId ? { campaign_id: input.campaignId } : {}),
+    })
+    .select("id, thread_token")
+    .single();
+  if (error || !msg) throw new Error("Could not send your message. Please try again.");
+  const { error: e2 } = await supabaseAdmin
+    .from("contact_entries")
+    .insert({ message_id: msg.id, author: "visitor", body: input.message });
+  if (e2) throw new Error("Could not send your message. Please try again.");
+
+  await notifyOwner({ name: input.name, email: input.email, subject: input.subject, message: input.message }, `contact-new-${msg.id}`);
+  await notifyVisitor(
+    { name: input.name, subject: input.subject, threadUrl: threadUrl(msg.thread_token) },
+    input.email,
+    `contact-confirm-${msg.id}`,
+  );
+}
+
 export const submitContactMessage = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => contactSubmitSchema.parse(input))
   .handler(async ({ data }) => {
     if (data.company) return { ok: true as const }; // bot
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const hash = await ipHash();
-    const since = new Date(Date.now() - 3600_000).toISOString();
-    const { count } = await supabaseAdmin
-      .from("contact_messages")
-      .select("id", { count: "exact", head: true })
-      .eq("ip_hash", hash)
-      .gte("created_at", since);
-    if ((count ?? 0) >= HOURLY_LIMIT) throw new Error("Too many messages. Please try again in an hour.");
-
-    const { data: msg, error } = await supabaseAdmin
-      .from("contact_messages")
-      .insert({ name: data.name, email: data.email, subject: data.subject, ip_hash: hash })
-      .select("id, thread_token")
-      .single();
-    if (error || !msg) throw new Error("Could not send your message. Please try again.");
-    const { error: e2 } = await supabaseAdmin
-      .from("contact_entries")
-      .insert({ message_id: msg.id, author: "visitor", body: data.message });
-    if (e2) throw new Error("Could not send your message. Please try again.");
-
-    await notifyOwner({ name: data.name, email: data.email, subject: data.subject, message: data.message }, `contact-new-${msg.id}`);
-    await notifyVisitor(
-      { name: data.name, subject: data.subject, threadUrl: threadUrl(msg.thread_token) },
-      data.email,
-      `contact-confirm-${msg.id}`,
-    );
+    await createThread({ name: data.name, email: data.email, subject: data.subject, message: data.message });
     return { ok: true as const };
   });
 
 const tokenSchema = z.string().regex(/^[a-f0-9]{48}$/);
+
+/* ------------------------ Campaign replies ------------------------ */
+
+export const campaignReplySchema = contactSubmitSchema.omit({ subject: true }).extend({ token: tokenSchema });
+
+/** The subject of a sent campaign, so its reply page can say what is being answered. */
+export const getCampaignReplyInfo = createServerFn({ method: "POST" })
+  .inputValidator((input: { token: string }) => ({ token: tokenSchema.parse(input.token) }))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: c } = await supabaseAdmin
+      .from("email_campaigns").select("subject").eq("reply_token", data.token).maybeSingle();
+    return c ? { subject: c.subject } : null;
+  });
+
+/** A subscriber's answer to a campaign lands in the admin inbox, linked to that campaign. */
+export const submitCampaignReply = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => campaignReplySchema.parse(input))
+  .handler(async ({ data }) => {
+    if (data.company) return { ok: true as const }; // bot
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: c } = await supabaseAdmin
+      .from("email_campaigns").select("id, subject").eq("reply_token", data.token).maybeSingle();
+    if (!c) throw new Error("This reply link is no longer valid.");
+    await createThread({
+      name: data.name, email: data.email, subject: `Re: ${c.subject}`.slice(0, 150),
+      message: data.message, campaignId: c.id,
+    });
+    return { ok: true as const };
+  });
 
 export const getContactThread = createServerFn({ method: "POST" })
   .inputValidator((input: { token: string }) => ({ token: tokenSchema.parse(input.token) }))
@@ -128,7 +166,7 @@ export const listContactMessages = createServerFn({ method: "POST" })
     await assertAdmin(context.supabase, context.userId);
     const { data, error } = await context.supabase
       .from("contact_messages")
-      .select("id, name, email, subject, status, created_at, updated_at")
+      .select("id, name, email, subject, status, created_at, updated_at, campaign_id")
       .order("updated_at", { ascending: false })
       .limit(500);
     if (error) throw new Error(error.message);

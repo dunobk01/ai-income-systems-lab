@@ -73,6 +73,9 @@ function AdminPage() {
         <Link to="/admin/inbox" className="inline-flex items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 hover:bg-primary/20 px-3 py-2 text-sm">
           Inbox
         </Link>
+        <Link to="/admin/campaigns" className="inline-flex items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 hover:bg-primary/20 px-3 py-2 text-sm">
+          Email campaigns
+        </Link>
         <Link to="/admin/members" className="inline-flex items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 hover:bg-primary/20 px-3 py-2 text-sm">
           <Users className="h-4 w-4" /> Members & tiers
         </Link>

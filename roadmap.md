@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Admin email campaigns: write, choose all/tier/individual audience with live counts, test send, send once, history, replies into the inbox; audience tests pass, test send and reply-to-inbox verified in the browser (a send to real subscribers was not exercised)
+
 - [x] Publish uploaded product-photo-to-promo Lab tutorial with complete diagrams, prompt examples, matching cover, SEO, and beginner implementation metadata
 
 - [x] Add Wall of Wins likes, comments, and private in-app activity notifications; signed-in like/comment/reload/delete verified on desktop/mobile, author notifications verified and test interactions removed

@@ -82,6 +82,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as LovableEmailEventsRouteImport } from './routes/lovable/email/events'
 import { Route as FreeToolsRTokenRouteImport } from './routes/free-tools.r.$token'
 import { Route as ContactRTokenRouteImport } from './routes/contact_.r.$token'
+import { Route as ContactCTokenRouteImport } from './routes/contact_.c.$token'
 import { Route as BlogTagTagRouteImport } from './routes/blog.tag.$tag'
 import { Route as AuthenticatedSettingsBillingRouteImport } from './routes/_authenticated/settings.billing'
 import { Route as AuthenticatedLibrarySlugRouteImport } from './routes/_authenticated/library.$slug'
@@ -98,6 +99,7 @@ import { Route as AuthenticatedAdminMembersRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminLabRouteImport } from './routes/_authenticated/admin.lab'
 import { Route as AuthenticatedAdminInboxRouteImport } from './routes/_authenticated/admin.inbox'
 import { Route as AuthenticatedAdminCourseRouteImport } from './routes/_authenticated/admin.course'
+import { Route as AuthenticatedAdminCampaignsRouteImport } from './routes/_authenticated/admin.campaigns'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -490,6 +492,11 @@ const ContactRTokenRoute = ContactRTokenRouteImport.update({
   path: '/contact/r/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactCTokenRoute = ContactCTokenRouteImport.update({
+  id: '/contact_/c/$token',
+  path: '/contact/c/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogTagTagRoute = BlogTagTagRouteImport.update({
   id: '/blog/tag/$tag',
   path: '/blog/tag/$tag',
@@ -581,6 +588,12 @@ const AuthenticatedAdminCourseRoute =
   AuthenticatedAdminCourseRouteImport.update({
     id: '/course',
     path: '/course',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCampaignsRoute =
+  AuthenticatedAdminCampaignsRouteImport.update({
+    id: '/campaigns',
+    path: '/campaigns',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const Char91DotmcpChar93InvokeToolToolRoute =
@@ -716,6 +729,7 @@ export interface FileRoutesByFullPath {
   '/tools/': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/admin/course': typeof AuthenticatedAdminCourseRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/admin/lab': typeof AuthenticatedAdminLabRoute
@@ -732,6 +746,7 @@ export interface FileRoutesByFullPath {
   '/library/$slug': typeof AuthenticatedLibrarySlugRoute
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/blog/tag/$tag': typeof BlogTagTagRoute
+  '/contact/c/$token': typeof ContactCTokenRoute
   '/contact/r/$token': typeof ContactRTokenRoute
   '/free-tools/r/$token': typeof FreeToolsRTokenRoute
   '/lovable/email/events': typeof LovableEmailEventsRoute
@@ -814,6 +829,7 @@ export interface FileRoutesByTo {
   '/tools': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/admin/course': typeof AuthenticatedAdminCourseRoute
   '/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/admin/lab': typeof AuthenticatedAdminLabRoute
@@ -830,6 +846,7 @@ export interface FileRoutesByTo {
   '/library/$slug': typeof AuthenticatedLibrarySlugRoute
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/blog/tag/$tag': typeof BlogTagTagRoute
+  '/contact/c/$token': typeof ContactCTokenRoute
   '/contact/r/$token': typeof ContactRTokenRoute
   '/free-tools/r/$token': typeof FreeToolsRTokenRoute
   '/lovable/email/events': typeof LovableEmailEventsRoute
@@ -918,6 +935,7 @@ export interface FileRoutesById {
   '/tools/': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/_authenticated/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/_authenticated/admin/course': typeof AuthenticatedAdminCourseRoute
   '/_authenticated/admin/inbox': typeof AuthenticatedAdminInboxRoute
   '/_authenticated/admin/lab': typeof AuthenticatedAdminLabRoute
@@ -934,6 +952,7 @@ export interface FileRoutesById {
   '/_authenticated/library/$slug': typeof AuthenticatedLibrarySlugRoute
   '/_authenticated/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/blog/tag/$tag': typeof BlogTagTagRoute
+  '/contact_/c/$token': typeof ContactCTokenRoute
   '/contact_/r/$token': typeof ContactRTokenRoute
   '/free-tools/r/$token': typeof FreeToolsRTokenRoute
   '/lovable/email/events': typeof LovableEmailEventsRoute
@@ -1022,6 +1041,7 @@ export interface FileRouteTypes {
     | '/tools/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/admin/campaigns'
     | '/admin/course'
     | '/admin/inbox'
     | '/admin/lab'
@@ -1038,6 +1058,7 @@ export interface FileRouteTypes {
     | '/library/$slug'
     | '/settings/billing'
     | '/blog/tag/$tag'
+    | '/contact/c/$token'
     | '/contact/r/$token'
     | '/free-tools/r/$token'
     | '/lovable/email/events'
@@ -1120,6 +1141,7 @@ export interface FileRouteTypes {
     | '/tools'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/admin/campaigns'
     | '/admin/course'
     | '/admin/inbox'
     | '/admin/lab'
@@ -1136,6 +1158,7 @@ export interface FileRouteTypes {
     | '/library/$slug'
     | '/settings/billing'
     | '/blog/tag/$tag'
+    | '/contact/c/$token'
     | '/contact/r/$token'
     | '/free-tools/r/$token'
     | '/lovable/email/events'
@@ -1223,6 +1246,7 @@ export interface FileRouteTypes {
     | '/tools/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/_authenticated/admin/campaigns'
     | '/_authenticated/admin/course'
     | '/_authenticated/admin/inbox'
     | '/_authenticated/admin/lab'
@@ -1239,6 +1263,7 @@ export interface FileRouteTypes {
     | '/_authenticated/library/$slug'
     | '/_authenticated/settings/billing'
     | '/blog/tag/$tag'
+    | '/contact_/c/$token'
     | '/contact_/r/$token'
     | '/free-tools/r/$token'
     | '/lovable/email/events'
@@ -1312,6 +1337,7 @@ export interface RootRouteChildren {
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   BlogTagTagRoute: typeof BlogTagTagRoute
+  ContactCTokenRoute: typeof ContactCTokenRoute
   ContactRTokenRoute: typeof ContactRTokenRoute
   FreeToolsRTokenRoute: typeof FreeToolsRTokenRoute
   LovableEmailEventsRoute: typeof LovableEmailEventsRoute
@@ -1839,6 +1865,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact_/c/$token': {
+      id: '/contact_/c/$token'
+      path: '/contact/c/$token'
+      fullPath: '/contact/c/$token'
+      preLoaderRoute: typeof ContactCTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/tag/$tag': {
       id: '/blog/tag/$tag'
       path: '/blog/tag/$tag'
@@ -1951,6 +1984,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminCourseRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/campaigns': {
+      id: '/_authenticated/admin/campaigns'
+      path: '/campaigns'
+      fullPath: '/admin/campaigns'
+      preLoaderRoute: typeof AuthenticatedAdminCampaignsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/.mcp/invoke-tool/$tool': {
       id: '/.mcp/invoke-tool/$tool'
       path: '/.mcp/invoke-tool/$tool'
@@ -2039,6 +2079,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminCampaignsRoute: typeof AuthenticatedAdminCampaignsRoute
   AuthenticatedAdminCourseRoute: typeof AuthenticatedAdminCourseRoute
   AuthenticatedAdminInboxRoute: typeof AuthenticatedAdminInboxRoute
   AuthenticatedAdminLabRoute: typeof AuthenticatedAdminLabRoute
@@ -2051,6 +2092,7 @@ interface AuthenticatedAdminRouteChildren {
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminCampaignsRoute: AuthenticatedAdminCampaignsRoute,
   AuthenticatedAdminCourseRoute: AuthenticatedAdminCourseRoute,
   AuthenticatedAdminInboxRoute: AuthenticatedAdminInboxRoute,
   AuthenticatedAdminLabRoute: AuthenticatedAdminLabRoute,
@@ -2214,6 +2256,7 @@ const rootRouteChildren: RootRouteChildren = {
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   BlogTagTagRoute: BlogTagTagRoute,
+  ContactCTokenRoute: ContactCTokenRoute,
   ContactRTokenRoute: ContactRTokenRoute,
   FreeToolsRTokenRoute: FreeToolsRTokenRoute,
   LovableEmailEventsRoute: LovableEmailEventsRoute,

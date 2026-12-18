@@ -134,6 +134,13 @@
       "when": 1794033308798,
       "tag": "0018_scope_win_engagement_reads_to_visible_wins",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797561210769,
+      "tag": "0019_admin_email_campaigns",
+      "breakpoints": true
     }
   ]
 }
