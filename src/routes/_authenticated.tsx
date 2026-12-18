@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "@/lib/auth-context";
+import { RETURNING_MEMBER_KEY, signedOutDestination } from "@/lib/auth-redirect";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,7 +42,10 @@ function AuthenticatedLayout() {
 
   useEffect(() => {
     if (!loading && !user) {
-      void navigate({ to: "/login", search: { redirect: pathname }, replace: true });
+      let returning = false;
+      try { returning = localStorage.getItem(RETURNING_MEMBER_KEY) === "1"; } catch { /* storage blocked */ }
+      // New visitors opening a lesson are invited to a free account; the lesson is kept either way.
+      void navigate({ to: signedOutDestination(pathname, returning), search: { redirect: pathname }, replace: true });
     }
   }, [loading, user, navigate, pathname]);
 

@@ -16,6 +16,7 @@ import { ogImageMeta } from "@/lib/og";
 import { CURRICULUM_LABEL } from "@/lib/curriculum";
 import { useServerFn } from "@tanstack/react-start";
 import { attachReferral } from "@/lib/referrals.functions";
+import { isCoursePath, safeRedirectPath } from "@/lib/auth-redirect";
 
 const TIER_KEYS = [
   "starter_monthly", "builder_monthly", "accelerator_monthly",
@@ -27,6 +28,8 @@ const searchSchema = z.object({
     .string()
     .optional()
     .transform((v) => (v && (TIER_KEYS as readonly string[]).includes(v) ? (v as (typeof TIER_KEYS)[number]) : undefined)),
+  // The members page the visitor opened before signing up (for example a lesson link).
+  redirect: z.string().optional().transform((v) => safeRedirectPath(v)),
 });
 
 export const Route = createFileRoute("/signup")({
@@ -48,7 +51,7 @@ export const Route = createFileRoute("/signup")({
 
 function SignupPage() {
   const { user, loading } = useAuth();
-  const { tier } = Route.useSearch();
+  const { tier, redirect } = Route.useSearch();
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -56,17 +59,25 @@ function SignupPage() {
   const [submitting, setSubmitting] = useState(false);
   const attachRef = useServerFn(attachReferral);
 
-  const postAuthTo = tier ? "/checkout" : "/dashboard";
+  const [confirmEmailSent, setConfirmEmailSent] = useState(false);
+
+  // A chosen plan goes to checkout; otherwise the page they opened, else the dashboard.
+  const postAuthTo = tier ? "/checkout" : (redirect ?? "/dashboard");
+  const fromLesson = !tier && !!redirect && isCoursePath(redirect);
+  const goNext = () => {
+    if (tier) void navigate({ to: "/checkout", search: { tier }, replace: true });
+    else void navigate({ to: postAuthTo, replace: true });
+  };
 
   if (!loading && user) {
-    void navigate({ to: postAuthTo, search: tier ? { tier } : undefined, replace: true });
+    goNext();
   }
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (password.length < 8) { toast.error("Password must be at least 8 characters"); return; }
     setSubmitting(true);
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -94,7 +105,8 @@ function SignupPage() {
         sessionStorage.removeItem("ails:ref");
       }
     } catch {}
-    void navigate({ to: postAuthTo, search: tier ? { tier } : undefined, replace: true });
+    if (data.session) goNext();
+    else setConfirmEmailSent(true); // confirmation link returns them to postAuthTo
   };
 
   const onGoogle = async () => {
@@ -104,7 +116,7 @@ function SignupPage() {
 
   const onApple = async () => {
     const result = await lovable.auth.signInWithOAuth("apple", {
-      redirect_uri: window.location.origin + (tier ? postAuthTo : "/welcome"),
+      redirect_uri: window.location.origin + (tier || redirect ? postAuthTo : "/welcome"),
     });
     if (result.error) toast.error("Apple sign-up failed");
   };
@@ -131,10 +143,28 @@ function SignupPage() {
       <div className="flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-sm">
           <div className="lg:hidden mb-8"><Logo /></div>
-          <h1 className="text-2xl font-bold">Create your free account</h1>
+          <h1 className="text-2xl font-bold">
+            {fromLesson ? "Create a free account to open this lesson" : "Create your free account"}
+          </h1>
+          {fromLesson && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              It takes a minute and needs no card. We'll take you straight to the lesson you opened. Free accounts include Module 1.
+            </p>
+          )}
           <p className="mt-1 text-sm text-muted-foreground">
-            Have one? <Link to="/login" className="text-foreground hover:underline">Log in</Link>
+            {fromLesson ? "Already a member?" : "Have one?"}{" "}
+            <Link to="/login" search={redirect ? { redirect } : {}} className="text-foreground hover:underline">Log in</Link>
           </p>
+
+          {confirmEmailSent && (
+            <div role="status" className="mt-6 rounded-lg border border-white/10 bg-white/5 p-4 text-sm">
+              <p className="font-medium">Check your email to finish</p>
+              <p className="mt-1 text-muted-foreground">
+                We sent a confirmation link to {email}. Open it and you'll go{" "}
+                {fromLesson ? "straight to your lesson" : "straight into your account"}.
+              </p>
+            </div>
+          )}
 
           <div className="mt-6 grid gap-2">
             <Button onClick={onGoogle} variant="glass" className="w-full h-11">

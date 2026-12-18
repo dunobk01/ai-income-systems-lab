@@ -99,7 +99,8 @@ function LoginPage() {
           <div className="lg:hidden mb-8"><Logo /></div>
           <h1 className="text-2xl font-bold">Log in</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            New here? <Link to="/signup" className="text-foreground hover:underline">Create an account</Link>
+            New here?{" "}
+            <Link to="/signup" search={search.redirect && search.redirect !== "/dashboard" ? { redirect: search.redirect } : {}} className="text-foreground hover:underline">Create a free account</Link>
           </p>
 
           <div className="mt-6 grid gap-2">

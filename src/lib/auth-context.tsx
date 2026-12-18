@@ -3,6 +3,7 @@ import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { FREE_TIER_VALUE, TIER_RANK, type Tier } from "@/lib/member-rules";
 import { ensureMemberProvisioned } from "@/lib/members.functions";
+import { RETURNING_MEMBER_KEY } from "@/lib/auth-redirect";
 
 export { TIER_RANK };
 
@@ -70,6 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {
+        try { localStorage.setItem(RETURNING_MEMBER_KEY, "1"); } catch { /* storage blocked */ }
         // Defer to avoid recursive auth events
         setTimeout(() => {
           void loadProfile(s.user.id);
