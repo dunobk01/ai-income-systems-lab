@@ -1,5 +1,5 @@
 import { Link, Outlet, createFileRoute, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   LayoutDashboard, BookOpen, Sparkles, Wrench, Workflow, Package,
   Megaphone, BarChart3, Settings, Shield, LogOut, ChevronLeft, Menu, Bot,
@@ -39,12 +39,14 @@ function AuthenticatedLayout() {
   const { user, loading, isAdmin, signOut, profile } = useAuth();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (r) => r.location.pathname });
+  const signOutRedirectStarted = useRef(false);
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (!loading && !user && !signOutRedirectStarted.current) {
+      signOutRedirectStarted.current = true;
       let returning = false;
       try { returning = localStorage.getItem(RETURNING_MEMBER_KEY) === "1"; } catch { /* storage blocked */ }
-      // New visitors opening a lesson are invited to a free account; the lesson is kept either way.
+      // Navigate once: a route update must not turn the destination into a second redirect.
       void navigate({ to: signedOutDestination(pathname, returning), search: { redirect: pathname }, replace: true });
     }
   }, [loading, user, navigate, pathname]);

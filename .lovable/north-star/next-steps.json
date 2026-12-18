@@ -15,22 +15,15 @@
       "id": "lesson-link-free-signup",
       "lane": "drop-off",
       "title": "Turn lesson links into a free sign-up that opens the lesson",
-      "status": "open",
-      "why": "0 of 24 visits that reached the log-in page got past it.",
-      "problem": "Visitors opening a lesson link reach log-in but never the lesson",
-      "cause": "A signed-out visitor who opens a lesson sees a \"Welcome back\" log-in page, and \"Create an account\" ends on the dashboard, so new visitors never see that lesson.",
+      "status": "done",
+      "date": "2026-12-18",
       "kind": "change",
       "source": "user-behavior",
       "target": {
         "metric": "Members who complete a course lesson each week",
         "baseline": 0,
         "window_days": 14
-      },
-      "cta": "Open lessons after sign-up",
-      "change": "Lead lesson visitors to a free account instead of log-in, so they land on the lesson they opened",
-      "message": "Visitors who open a lesson link while signed out land on the \"Welcome back\" log-in page, and none of the 24 visits that reached it this week got past it. Lead them to create a free account instead, and keep the lesson they opened through sign-up (email, Google and Apple) so they land on that lesson afterwards, not the dashboard. Step lesson-link-free-signup in .lovable/north-star/next-steps.json.",
-      "journey_step": "Log-in page",
-      "context": "Week of Dec 10–17, 2026: 128 visits, none looked automated (no hour held more than 7). 15 visits opened a lesson page first and every one was sent to /login; 24 visits reached /login, none reached any signed-in page, and only 2 visits reached /signup, neither from a lesson. Every visit was signed out. The members area redirects to /login with the lesson path kept, but the sign-up page ignores it and sends new accounts to the dashboard (or checkout with a tier). Free accounts can open the starter lessons. Published version is from Nov 7, 2026, with changes waiting to publish."
+      }
     },
     {
       "id": "password-reset",
