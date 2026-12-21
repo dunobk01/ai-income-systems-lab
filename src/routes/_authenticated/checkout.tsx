@@ -10,8 +10,8 @@ type PlanInfo = { name: string; price: number; priceId: string; recurring: "mont
 
 const PRICE_MAP: Record<string, PlanInfo> = {
   // New monthly tiers
-  starter_monthly: { name: "Starter — Monthly", price: 19.99, priceId: "ailab_starter_monthly", recurring: "month", subline: "$19.99/month · Cancel anytime · Full core curriculum." },
-  builder_monthly: { name: "Builder — Monthly", price: 29.99, priceId: "ailab_builder_monthly", recurring: "month", subline: "$29.99/month · Cancel anytime · Course + community + templates + builders." },
+  starter_monthly: { name: "Starter — Monthly", price: 19.99, priceId: "ailab_starter_monthly", recurring: "month", subline: "$19.99/month · Cancel anytime · Modules 1–5 (30 lessons) + Starter prompts." },
+  builder_monthly: { name: "Builder — Monthly", price: 29.99, priceId: "ailab_builder_monthly", recurring: "month", subline: "$29.99/month · Cancel anytime · Modules 1–12 (77 lessons) + community + templates + builders." },
   accelerator_monthly: { name: "Accelerator — Monthly", price: 44.99, priceId: "ailab_accelerator_monthly", recurring: "month", subline: "$44.99/month · Cancel anytime · Everything + faceless video, image gen, chatbot modules, Pro builders, DMs." },
   // Legacy (grandfathered): still routable in case checkout link is shared
   starter: { name: "Starter Lab (Legacy)", price: 29, priceId: "ailab_starter_onetime", recurring: null, subline: "One-time payment · Lifetime access · 14-day refund window." },

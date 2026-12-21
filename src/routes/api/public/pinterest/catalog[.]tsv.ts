@@ -12,7 +12,7 @@ const products: Row[] = [
   {
     id: "ailab_starter_monthly",
     title: "Starter — Monthly Membership",
-    description: "Modules 1–11 (69 step-by-step lessons), prompt library, downloads, and progress tracking. Learn the AI Income System at your own pace. Cancel anytime.",
+    description: "Modules 1–5 (30 step-by-step lessons), Starter prompt library, downloads, and progress tracking. Learn AI foundations and prompt engineering at your own pace. Cancel anytime.",
     link: `${BASE_URL}/pricing`,
     image_link: `${BASE_URL}/pinterest/pin-starter-v3.jpg`,
     price: "19.99 USD",
@@ -25,7 +25,7 @@ const products: Row[] = [
   {
     id: "ailab_builder_monthly",
     title: "Builder — Monthly Membership",
-    description: "Modules 1–12 (77 lessons), 10+ AI builder tools, The Lab build tutorials, guides, and the member AI Assistant. Cancel anytime.",
+    description: "Modules 1–12 (77 lessons), including digital products, funnels, Lovable apps, n8n, launching, scaling and AI agents, plus 10+ AI builder tools, The Lab, guides, and the member AI Assistant. Cancel anytime.",
     link: `${BASE_URL}/pricing`,
     image_link: `${BASE_URL}/pinterest/pin-builder-v3.jpg`,
     price: "29.99 USD",

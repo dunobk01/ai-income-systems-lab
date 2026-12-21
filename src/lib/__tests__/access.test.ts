@@ -42,14 +42,14 @@ describe("access model — free members", () => {
 });
 
 describe("course module ladder", () => {
-  it("gives Starter Modules 1–11 but not Builder or Accelerator modules", () => {
+  it("gives Starter Modules 1–5 but not Builder or Accelerator modules", () => {
     expect(hasCourseAccess("starter", "starter")).toBe(true);
     expect(hasCourseAccess("starter", "builder")).toBe(false);
     expect(hasCourseAccess("starter", "accelerator")).toBe(false);
-    expect(COURSE_ACCESS.starter).toEqual({ modules: 11, lessons: 69 });
+    expect(COURSE_ACCESS.starter).toEqual({ modules: 5, lessons: 30 });
   });
 
-  it("gives Builder Modules 1–12 but not Accelerator modules", () => {
+  it("gives Builder Modules 1–12, including the six modules moved from Starter, but not Accelerator modules", () => {
     expect(hasCourseAccess("builder", "starter")).toBe(true);
     expect(hasCourseAccess("builder", "builder")).toBe(true);
     expect(hasCourseAccess("builder", "accelerator")).toBe(false);

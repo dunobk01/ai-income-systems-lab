@@ -1,7 +1,7 @@
 import { hasTier } from "@/lib/access";
 
 export const COURSE_ACCESS = {
-  starter: { modules: 11, lessons: 69 },
+  starter: { modules: 5, lessons: 30 },
   builder: { modules: 12, lessons: 77 },
   accelerator: { modules: 15, lessons: 89 },
 } as const;

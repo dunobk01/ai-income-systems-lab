@@ -40,7 +40,7 @@ export const template = {
   component: ContactReply,
   subject: (d: Record<string, any>) => (d.subject ? `Re: ${d.subject}` : 'A reply from AI Income Systems Lab'),
   displayName: 'Contact reply',
-  previewData: { name: 'Jane', subject: 'Question about Builder', reply: 'Thanks for reaching out!\n\nBuilder includes Module 12.', threadUrl: 'https://ai-income-systems.com/contact/r/example' },
+  previewData: { name: 'Jane', subject: 'Question about Builder', reply: 'Thanks for reaching out!\n\nBuilder includes Modules 6–12 in addition to everything in Starter.', threadUrl: 'https://ai-income-systems.com/contact/r/example' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }

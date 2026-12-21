@@ -110,7 +110,7 @@ const ENTRIES: Entry[] = [
     keywords: ["membership", "lab membership", "course", "what do i get", "subscription", "upgrade", "plan"],
     title: "What the Lab membership includes",
     answer:
-      "The Lab teaches the systems behind the tools: 15 modules covering the full AI business stack, from your first product to working automations. Free members keep the free tools and starter lessons; paid tiers unlock the full course and premium builders.",
+      "The Lab teaches the systems behind the tools across 15 modules. Free members keep the free tools and starter lessons. Starter opens Modules 1–5 and the Starter prompt library. Builder adds Modules 6–12, premium builders, The Lab, complete guides, community and templates. Accelerator unlocks all 15 modules and member direct messages.",
     links: [
       { label: "See the full curriculum", href: "/curriculum" },
       { label: "Compare membership tiers", href: "/pricing" },
