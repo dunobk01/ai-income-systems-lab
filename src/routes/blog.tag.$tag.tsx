@@ -52,7 +52,7 @@ export const Route = createFileRoute("/blog/tag/$tag")({
       <SiteHeader />
       <main className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 py-20 text-center">
         <h1 className="text-2xl font-bold">Something went wrong</h1>
-        <p className="mt-3 text-sm text-muted-foreground">{error.message}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{error instanceof Error ? error.message : "Something went wrong"}</p>
       </main>
       <SiteFooter />
     </div>
