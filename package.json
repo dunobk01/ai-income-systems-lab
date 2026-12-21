@@ -115,7 +115,7 @@
     "vitest": "^3"
   },
   "resolutions": {
-    "seroval": "1.6.2"
+    "seroval": "1.9.4"
   },
   "pnpm": {
     "overrides": {

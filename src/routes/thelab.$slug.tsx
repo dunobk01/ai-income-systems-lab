@@ -1,5 +1,5 @@
 import { BuilderAccess } from "@/components/builder-access";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -89,12 +89,12 @@ export const Route = createFileRoute("/thelab/$slug")({
       <SiteFooter />
     </div>
   ),
-  errorComponent: ({ error, reset }) => (
+  errorComponent: ({ error, reset }: ErrorComponentProps) => (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <main className="mx-auto max-w-3xl flex-1 px-4 py-20 text-center sm:px-6">
         <h1 className="font-display text-2xl font-bold">Something went wrong</h1>
-        <p className="mt-3 text-sm text-muted-foreground">{error.message}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{error instanceof Error ? error.message : "Please try again."}</p>
         <button onClick={reset} className="mt-4 text-sm text-[color:var(--brand)] underline">
           Try again
         </button>

@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { RelatedReading } from "@/components/related-reading";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
@@ -84,12 +84,12 @@ export const Route = createFileRoute("/newsletter/$slug")({
       <SiteFooter />
     </div>
   ),
-  errorComponent: ({ error, reset }) => (
+  errorComponent: ({ error, reset }: ErrorComponentProps) => (
     <div className="min-h-screen flex flex-col">
       <SiteHeader />
       <main className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 py-20 text-center">
         <h1 className="text-2xl font-bold">Something went wrong</h1>
-        <p className="mt-3 text-sm text-muted-foreground">{error.message}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{error instanceof Error ? error.message : "Please try again."}</p>
         <button onClick={reset} className="mt-4 text-sm text-[color:var(--brand)] underline">Try again</button>
       </main>
       <SiteFooter />
