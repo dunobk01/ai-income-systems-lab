@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Move six modules from Starter to Builder; align course totals, tier copy, promotional artwork, and live/sandbox payment descriptions; verify member access
+- [x] Move six modules from Starter to Builder; Starter 5 modules/30 lessons and Builder 12/77 aligned across site, artwork, and live/sandbox payment copy; Starter/Builder/Accelerator browser checks and 11 access tests pass
 
 - [x] Admin email campaigns: write, choose all/tier/individual audience with live counts, test send, send once, history, replies into the inbox; audience tests pass, test send and reply-to-inbox verified in the browser (a send to real subscribers was not exercised)
 
