@@ -39,7 +39,7 @@ const products: Row[] = [
     id: "ailab_accelerator_monthly",
     title: "Accelerator — Monthly Membership",
     description:
-      "All 15 modules (89 lessons), every AI tool, The Lab, guides, and the member AI Assistant, plus advanced modules on video, images, chatbots, and agents.",
+      "All 15 modules (94 lessons), every AI tool, The Lab, guides, and the member AI Assistant, plus advanced modules on video, images, chatbots, and agents.",
     link: `${BASE_URL}/pricing`,
     image_link: `${BASE_URL}/pinterest/pin-accelerator-v3.jpg`,
     price: "44.99 USD",

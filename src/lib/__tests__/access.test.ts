@@ -61,7 +61,7 @@ describe("course module ladder", () => {
       expect(hasCourseAccess("accelerator", requirement)).toBe(true);
       expect(hasCourseAccess("pro", requirement)).toBe(true);
     }
-    expect(COURSE_ACCESS.accelerator).toEqual({ modules: 15, lessons: 89 });
+    expect(COURSE_ACCESS.accelerator).toEqual({ modules: 15, lessons: 94 });
   });
 });
 

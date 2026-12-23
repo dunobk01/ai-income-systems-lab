@@ -189,7 +189,7 @@ function LessonPage() {
         </div>
       )}
 
-      <article className="mt-6 glass rounded-2xl p-6 prose prose-invert prose-headings:mt-6 prose-headings:mb-3 prose-p:leading-relaxed prose-pre:bg-black/40 prose-pre:border prose-pre:border-white/10 max-w-none">
+      <article className="mt-6 glass rounded-2xl p-6 prose prose-invert prose-headings:mt-6 prose-headings:mb-3 prose-p:leading-relaxed prose-pre:bg-black/40 prose-pre:border prose-pre:border-white/10 prose-pre:whitespace-pre-wrap prose-pre:break-words prose-code:break-words max-w-none min-w-0">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.content ?? ""}</ReactMarkdown>
       </article>
 

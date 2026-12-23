@@ -2,7 +2,7 @@
 
 > Practical AI business education, courses and tools for building repeatable business systems.
 
-Monthly memberships are priced in USD: Starter $19.99, Builder $29.99, and Accelerator $44.99. Starter includes Modules 1–5 (30 lessons), Starter prompts and progress tracking. Builder includes Modules 1–12 (77 lessons), including digital products, funnels, Lovable apps, n8n, launching, scaling and AI agents, plus all member tools, The Lab posts, complete guides, community, templates, Product Builder and Funnel Builder. Accelerator includes all 15 modules (89 lessons), everything in Builder, Agent Generator and member direct messages.
+Monthly memberships are priced in USD: Starter $19.99, Builder $29.99, and Accelerator $44.99. Starter includes Modules 1–5 (30 lessons), Starter prompts and progress tracking. Builder includes Modules 1–12 (77 lessons), including digital products, funnels, Lovable apps, n8n, launching, scaling and AI agents, plus all member tools, The Lab posts, complete guides, community, templates, Product Builder and Funnel Builder. Accelerator includes all 15 modules (94 lessons), everything in Builder, Agent Generator and member direct messages.
 
 AI Prompt Generator is free for everyone. Other tools, Lab post content and complete guides require Builder or Accelerator; they are not included with Free or Starter. Public catalogs are previews, not access to member content. Legacy Pro and administrators retain their existing access.
 

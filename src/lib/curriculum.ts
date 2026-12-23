@@ -76,9 +76,9 @@ export const CURRICULUM_MODULES: CurriculumModule[] = [
     topics: ["Agent design patterns", "Tools, memory, and guardrails", "Reusable skill libraries", "Monitoring and handoffs"],
   },
   {
-    n: "13", title: "Faceless Video Income (ElevenLabs + HeyGen + Synthesia)", lessons: 4,
-    outcome: "Faceless YouTube/TikTok/Shorts with AI voiceovers and avatars.",
-    topics: ["Scripting for short-form", "ElevenLabs voiceovers", "HeyGen / Synthesia avatars", "Publishing and monetization"],
+    n: "13", title: "Faceless Video Income (ElevenLabs + HeyGen + Synthesia)", lessons: 9,
+    outcome: "Start a faceless YouTube channel or Shorts and Reels page with a consistent AI character, AI voiceovers, and a weekly production system.",
+    topics: ["Starting a faceless YouTube channel", "Shorts and Instagram Reels", "AI character lock prompts + reference photo", "Scripts, voiceovers, and avatars", "Weekly production and monetization"],
   },
   {
     n: "14", title: "AI Image Income (Midjourney + Flux)", lessons: 4,
@@ -97,10 +97,10 @@ export const CURRICULUM = {
   lessons: CURRICULUM_MODULES.reduce((sum, m) => sum + m.lessons, 0),
 } as const;
 
-/** "15 modules · 89 lessons" */
+/** "15 modules · 94 lessons" */
 export const CURRICULUM_LABEL = `${CURRICULUM.modules} modules · ${CURRICULUM.lessons} lessons`;
 
-/** "15 modules, 89 lessons" — for prose/SEO copy. */
+/** "15 modules, 94 lessons" — for prose/SEO copy. */
 export const CURRICULUM_SENTENCE = `${CURRICULUM.modules} modules, ${CURRICULUM.lessons} lessons`;
 
 /**
