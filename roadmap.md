@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Keep both site and member menus visible across every page for subscribers; mobile and desktop checks pass on eight public/member pages, including scrolling and navigation; signed-out menu preserved
+
 - [x] Expand Module 13 Faceless Video to 9 lessons (YouTube channel start, Shorts/Reels, AI character lock + reference photo, storyboarding, weekly system); course total 94 lessons aligned across site, Accelerator artwork and live/sandbox payment copy; new lessons checked at phone size
 
 - [x] Move six modules from Starter to Builder; Starter 5 modules/30 lessons and Builder 12/77 aligned across site, artwork, and live/sandbox payment copy; Starter/Builder/Accelerator browser checks and 11 access tests pass
