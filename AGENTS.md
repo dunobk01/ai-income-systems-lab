@@ -11,4 +11,4 @@
 - Contact conversation routes stay un-nested from the contact form page so emailed thread URLs render their own view instead of the parent form.
 - Admin campaigns are sent through MailerLite to a per-send group built on the server from the saved audience, and replies return through a campaign-level link into the contact inbox; the app-email service carries one-to-one notices only, and inbound email is not routed into the app.
 
-- Mount member navigation in the root AuthProvider around the Outlet; page-level SiteHeaders defer to this shared shell so public and authenticated pages retain one sticky header and one sidebar.
+- Mount member navigation in the root AuthProvider around the Outlet with stable wrappers across auth/tier changes; toggle only navigation and layout so pages retain state and mount effects do not repeat. Page-level SiteHeaders defer to this shared shell.

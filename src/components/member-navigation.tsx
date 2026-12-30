@@ -24,25 +24,27 @@ const nav = [
 export function MemberNavigation({ children }: { children: ReactNode }) {
   const { user, profile, isAdmin } = useAuth();
   const authenticatedRoute = useRouterState({ select: (s) => s.matches.some((match) => match.routeId === "/_authenticated") });
-  if (!user || (!isAdmin && !hasTier(profile?.tier, "starter") && !authenticatedRoute)) return <>{children}</>;
+  const enabled = !!user && (isAdmin || hasTier(profile?.tier, "starter") || authenticatedRoute);
+  // Keep the routed subtree at the same position while auth/profile loads.
+  // Swapping wrappers here remounts pages and repeats their mount effects.
   return (
-    <MemberNavigationContext.Provider value={true}>
-      <SidebarProvider>
-        <MemberNavigationContent>{children}</MemberNavigationContent>
+    <MemberNavigationContext.Provider value={enabled}>
+      <SidebarProvider className={enabled ? undefined : "contents min-h-0"}>
+        <MemberNavigationContent enabled={enabled}>{children}</MemberNavigationContent>
       </SidebarProvider>
     </MemberNavigationContext.Provider>
   );
 }
 
-function MemberNavigationContent({ children }: { children: ReactNode }) {
+function MemberNavigationContent({ children, enabled }: { children: ReactNode; enabled: boolean }) {
   const { user, isAdmin, signOut } = useAuth();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { setOpenMobile } = useSidebar();
   useEffect(() => { setOpenMobile(false); }, [pathname, setOpenMobile]);
   return (
-    <div className="min-h-screen flex w-full bg-background">
-        <Sidebar collapsible="icon">
+    <div className={enabled ? "min-h-screen flex w-full bg-background" : "contents"}>
+        {enabled && <Sidebar collapsible="icon">
           <SidebarHeader className="px-3 py-4">
             <Logo />
           </SidebarHeader>
@@ -101,11 +103,11 @@ function MemberNavigationContent({ children }: { children: ReactNode }) {
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarFooter>
-        </Sidebar>
+        </Sidebar>}
 
-      <div className="flex-1 flex flex-col min-w-0">
-        <SiteHeader memberControls={<SidebarTrigger className="h-10 w-10 shrink-0" aria-label="Toggle member menu" />} />
-        <div className="flex-1 min-w-0">{children}</div>
+      <div className={enabled ? "flex-1 flex flex-col min-w-0" : "contents"}>
+        {enabled && <SiteHeader memberControls={<SidebarTrigger className="h-10 w-10 shrink-0" aria-label="Toggle member menu" />} />}
+        <div className={enabled ? "flex-1 min-w-0" : "contents"}>{children}</div>
       </div>
     </div>
   );

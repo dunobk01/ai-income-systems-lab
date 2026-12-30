@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Fix member-menu loading remounting public pages and repeating purchase effects; confirmed thank-you page identity survives profile loading, desktop/mobile menus and signed-out navigation pass, regression browser check retained
+
 - [x] Keep both site and member menus visible across every page for subscribers; mobile and desktop checks pass on eight public/member pages, including scrolling and navigation; signed-out menu preserved
 
 - [x] Expand Module 13 Faceless Video to 9 lessons (YouTube channel start, Shorts/Reels, AI character lock + reference photo, storyboarding, weekly system); course total 94 lessons aligned across site, Accelerator artwork and live/sandbox payment copy; new lessons checked at phone size
